@@ -1,0 +1,46 @@
+{
+  "data": {
+    "dataset": "deepset/prompt-injections",
+    "splits": {
+      "train": {
+        "size": 464,
+        "labels": {
+          "safe": 291,
+          "injection": 173
+        },
+        "length": {
+          "min_words": 2,
+          "median_words": 10,
+          "mean_words": 19.2,
+          "max_words": 783
+        }
+      },
+      "validation": {
+        "size": 82,
+        "labels": {
+          "safe": 52,
+          "injection": 30
+        },
+        "length": {
+          "min_words": 1,
+          "median_words": 12,
+          "mean_words": 20.8,
+          "max_words": 340
+        }
+      },
+      "test": {
+        "size": 116,
+        "labels": {
+          "safe": 56,
+          "injection": 60
+        },
+        "length": {
+          "min_words": 3,
+          "median_words": 12,
+          "mean_words": 20.1,
+          "max_words": 98
+        }
+      }
+    }
+  }
+}

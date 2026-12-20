@@ -1,9 +1,9 @@
 """Load and inspect deepset/prompt-injections; create a stratified validation split."""
 import json
 
-from datasets import DatasetDict, load_dataset
+from src import config  # loads .env first (HF_ENDPOINT must be set before importing datasets)
 
-from src import config
+from datasets import DatasetDict, load_dataset  # noqa: E402
 
 
 def load_splits() -> DatasetDict:
