@@ -14,6 +14,7 @@ for local, remote in [
     ("app.py", "app.py"),
     ("src/__init__.py", "src/__init__.py"),
     ("src/predict.py", "src/predict.py"),
+    ("reports/results.json", "reports/results.json"),
     ("space/requirements.txt", "requirements.txt"),
     ("space/README.md", "README.md"),
 ]:
