@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model artifacts (model lives on the HF Hub, not in git)
+outputs/
+models/
+*.safetensors
+*.bin
+wandb/
+
+# Source PDF
+*.pdf
