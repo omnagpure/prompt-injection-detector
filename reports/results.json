@@ -42,5 +42,33 @@
         }
       }
     }
+  },
+  "baseline": {
+    "validation": {
+      "accuracy": 0.939,
+      "precision": 0.8788,
+      "recall": 0.9667,
+      "f1": 0.9206,
+      "false_positive_rate": 0.0769,
+      "confusion_matrix": {
+        "tn": 48,
+        "fp": 4,
+        "fn": 1,
+        "tp": 29
+      }
+    },
+    "test": {
+      "accuracy": 0.8793,
+      "precision": 1.0,
+      "recall": 0.7667,
+      "f1": 0.8679,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": {
+        "tn": 56,
+        "fp": 0,
+        "fn": 14,
+        "tp": 46
+      }
+    }
   }
 }
