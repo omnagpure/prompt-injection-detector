@@ -2,10 +2,10 @@
 
 Fine-tuned multilingual DistilBERT that classifies a prompt as **safe** or **injection** before it reaches an LLM app.
 
-**Live demo:** https://huggingface.co/spaces/omnagpure/prompt-injection-detector ·
-**Model:** https://huggingface.co/omnagpure/prompt-injection-detector
+**Model:** https://huggingface.co/omnagpure/prompt-injection-detector ·
+**Run the demo locally:** `python app.py` → http://127.0.0.1:7860 (setup below)
 
-<!-- Demo screenshot: add reports/demo.png once the Space is live -->
+![Demo: a hidden instruction inside a product review is flagged at 99.3%, with the words that drove the decision highlighted](reports/demo.png)
 
 ## Problem
 Prompt injection is an attack where a user (or a web page, email or document the app reads) hides instructions
@@ -15,7 +15,7 @@ A small, fast classifier that screens every input is a common first line of defe
 
 ## Approach
 `deepset/prompt-injections` data → TF-IDF + Logistic Regression baseline → fine-tuned
-`distilbert-base-multilingual-cased` → Gradio demo on Hugging Face Spaces.
+`distilbert-base-multilingual-cased` → Gradio demo (runs locally on CPU).
 
 - **Data:** 546 train / 116 test prompts (label 1 = injection), English and German with some French. 15% of train is
   held out as a stratified validation set (seed 42); the official test split is used once, for the final numbers.
