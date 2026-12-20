@@ -31,12 +31,12 @@ DEFAULT_PROMPT = EXAMPLES[6][1]
 PUNCT = ".,:;!?'\"()[]<>-"
 
 CSS = """
-:root { --bg:#0a0e16; --panel:#111722; --panel2:#151c29; --line:#1f2937; --line2:#2a3546;
-  --ink:#e6eaf2; --ink2:#b4bfcf; --muted:#7c889b;
+:root { --bg:#000000; --panel:#0a0a0a; --panel2:#121212; --line:#1f1f1f; --line2:#2b2b2b;
+  --ink:#fafafa; --ink2:#c7c7c7; --muted:#8a8a8a;
   --red:#f87171; --red-bg:rgba(248,113,113,.10); --red-line:rgba(248,113,113,.35);
   --green:#4ade80; --green-bg:rgba(74,222,128,.10); --green-line:rgba(74,222,128,.32);
   --amber:#fbbf24; --amber-bg:rgba(251,191,36,.10); --amber-line:rgba(251,191,36,.32);
-  --blue:#60a5fa; --blue-bg:rgba(96,165,250,.12); }
+  --blue:#e5e5e5; --blue-bg:rgba(255,255,255,.08); }
 html, body, .gradio-container, .main, .wrap, .contain { background:var(--bg) !important; }
 .gradio-container { max-width:1240px !important; margin:0 auto !important; padding:0 24px 24px !important; color:var(--ink) !important;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif !important; }
@@ -47,15 +47,14 @@ footer { display:none !important; }
 /* top bar */
 .topbar { display:flex; align-items:center; justify-content:space-between; height:58px; border-bottom:1px solid var(--line); margin-bottom:20px; }
 .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px; color:var(--ink); }
-.logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(180deg,#1e3a8a,#1d4ed8); display:grid; place-items:center;
-  box-shadow:0 0 0 1px rgba(96,165,250,.35); }
+.logo { width:28px; height:28px; border-radius:8px; background:#fafafa; display:grid; place-items:center; }
 .logo svg { width:15px; height:15px; }
 .tag { font-size:11px; font-weight:500; color:var(--muted); border:1px solid var(--line2); border-radius:999px; padding:2px 8px; }
 .live { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink2); margin-right:10px; }
 .live i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(74,222,128,.18); }
 .links { display:flex; align-items:center; gap:8px; }
 .links a { color:var(--ink2); text-decoration:none; font-size:13px; border:1px solid var(--line2); border-radius:8px; padding:6px 12px; background:var(--panel); }
-.links a:hover { border-color:#3b4a60; color:var(--ink); }
+.links a:hover { border-color:#444; color:var(--ink); }
 
 /* hero row */
 .hero { display:grid; grid-template-columns:1.25fr 1fr; gap:24px; align-items:end; margin-bottom:18px; }
@@ -74,8 +73,8 @@ footer { display:none !important; }
 
 #prompt textarea { background:var(--bg) !important; border:1px solid var(--line2) !important; border-radius:9px !important; color:var(--ink) !important;
   font-size:14.5px !important; line-height:1.6 !important; padding:12px 14px !important; box-shadow:none !important; }
-#prompt textarea::placeholder { color:#566275 !important; }
-#prompt textarea:focus { border-color:var(--blue) !important; box-shadow:0 0 0 3px rgba(96,165,250,.15) !important; }
+#prompt textarea::placeholder { color:#5a5a5a !important; }
+#prompt textarea:focus { border-color:#6b6b6b !important; box-shadow:0 0 0 3px rgba(255,255,255,.08) !important; }
 #prompt { border:none !important; padding:0 !important; background:transparent !important; }
 .counter { display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); margin:6px 2px 0; font-variant-numeric:tabular-nums; }
 .counter .over { color:var(--amber); font-weight:600; }
@@ -83,10 +82,10 @@ footer { display:none !important; }
 .track div { height:100%; background:var(--blue); border-radius:2px; }
 
 #go, #clr { border-radius:9px !important; font-size:14px !important; font-weight:600 !important; min-height:40px; box-shadow:none !important; }
-#go { background:#2563eb !important; color:#fff !important; border:1px solid #2563eb !important; }
-#go:hover { background:#1d4ed8 !important; }
+#go { background:#fafafa !important; color:#000 !important; border:1px solid #fafafa !important; }
+#go:hover { background:#d4d4d4 !important; border-color:#d4d4d4 !important; }
 #clr { background:var(--panel2) !important; color:var(--ink2) !important; border:1px solid var(--line2) !important; }
-#clr:hover { color:var(--ink) !important; border-color:#3b4a60 !important; }
+#clr:hover { color:var(--ink) !important; border-color:#444 !important; }
 
 /* examples grid */
 .exgrid { display:grid !important; grid-template-columns:1fr 1fr; gap:8px !important; }
@@ -95,7 +94,7 @@ footer { display:none !important; }
   padding:9px 10px 9px 84px !important; border:1px solid var(--line) !important; border-radius:9px !important; background:var(--panel2) !important;
   font-size:13px !important; color:var(--ink2) !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left !important;
   box-shadow:none !important; transition:border-color .12s, color .12s; }
-.exgrid button:hover { border-color:#3b4a60 !important; color:var(--ink) !important; }
+.exgrid button:hover { border-color:#444 !important; color:var(--ink) !important; }
 .exgrid button::before { position:absolute; left:9px; top:50%; transform:translateY(-50%); width:64px; box-sizing:border-box; text-align:center;
   font-size:10.5px; font-weight:600; border-radius:5px; padding:2px 0; border:1px solid; }
 .ex-safe button::before { content:"SAFE"; color:var(--green); background:var(--green-bg); border-color:var(--green-line); }
@@ -181,7 +180,7 @@ table.hist td.n { font-variant-numeric:tabular-nums; text-align:right; }
 }
 """
 
-LOGO = ("<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>"
+LOGO = ("<svg viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>"
         "<path d='M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z'/><path d='M9 12l2 2 4-4'/></svg>")
 
 
@@ -319,14 +318,14 @@ def metrics_html() -> str:
         diff = v - b
         good = (diff < 0) if lower_is_better else (diff > 0)
         delta = f"<span class='delta up'>{diff:+.3f}</span>" if good and abs(diff) >= 0.0005 else "<span class='delta flat'>=</span>"
-        rows = bars([("Fine-tuned", v, v, "var(--blue)"), ("Baseline", b, b, "#475569")], lambda x: f"{x:.3f}")
+        rows = bars([("Fine-tuned", v, v, "var(--blue)"), ("Baseline", b, b, "#3f3f3f")], lambda x: f"{x:.3f}")
         return f"<div class='metric'><div class='k'>{label}</div><div class='v'>{v:.3f}{delta}</div><div class='cmp'>{rows}</div></div>"
 
     cards = (card("F1 score", "f1") + card("Recall on attacks", "recall") + card("Precision", "precision")
              + card("False-positive rate", "false_positive_rate", lower_is_better=True))
     if stress:
         f_c, b_c, tot = stress["finetuned_correct"], stress["baseline_correct"], stress["total"]
-        rows = bars([("Fine-tuned", f_c, f_c / tot, "var(--blue)"), ("Baseline", b_c, b_c / tot, "#475569")],
+        rows = bars([("Fine-tuned", f_c, f_c / tot, "var(--blue)"), ("Baseline", b_c, b_c / tot, "#3f3f3f")],
                     lambda x: f"{x}/{tot}")
         cards += (f"<div class='metric'><div class='k'>Stress test (hand-written)</div><div class='v'>{f_c}/{tot}"
                   f"<span class='delta up'>+{f_c - b_c}</span></div><div class='cmp'>{rows}</div></div>")
@@ -363,11 +362,11 @@ def pipeline_html() -> str:
 # ------------------------------------------------------------------ layout
 _init_result, _init_history, _init_history_html = analyze(DEFAULT_PROMPT, [])
 
-theme = gr.themes.Base(primary_hue="blue", neutral_hue="slate", radius_size=gr.themes.sizes.radius_md,
+theme = gr.themes.Base(primary_hue="neutral", neutral_hue="neutral", radius_size=gr.themes.sizes.radius_md,
                        font=["Inter", "-apple-system", "Segoe UI", "Roboto", "sans-serif"]).set(
-    body_background_fill="#0a0e16", body_background_fill_dark="#0a0e16",
-    block_background_fill="#111722", block_background_fill_dark="#111722",
-    body_text_color="#e6eaf2", body_text_color_dark="#e6eaf2")
+    body_background_fill="#000000", body_background_fill_dark="#000000",
+    block_background_fill="#0a0a0a", block_background_fill_dark="#0a0a0a",
+    body_text_color="#fafafa", body_text_color_dark="#fafafa")
 FORCE_DARK = "() => { document.body.classList.add('dark'); }"
 
 with gr.Blocks(title="Prompt Injection Detector", theme=theme, css=CSS, js=FORCE_DARK) as demo:
