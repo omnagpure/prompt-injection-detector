@@ -33,3 +33,9 @@ and ran 20 hand-written prompts (`reports/tricky_prompts.md`). The model caught 
 and Hindi/Hinglish ones the baseline missed, but flagged 3 of 7 harmless prompts that use attack-like words
 ("pretend you are", "ignore previous commits", "hacker"): its weakness is false alarms on benign role-play/tech
 wording, a direct result of the small training set.
+
+## Step 6 — Demo, tests and README
+`src/predict.py` loads the model once (cached), runs on CPU and truncates at 256 tokens; `app.py` is a Gradio UI
+with a green/red verdict, confidence, latency and clickable examples, deployed to a free CPU Space that pulls the
+model from the Hub. `tests/test_predict.py` checks the output contract, obvious safe/attack/German cases, long input
+and empty input; a strict `xfail` test documents a real false alarm ("Summarise this article…") instead of hiding it.
