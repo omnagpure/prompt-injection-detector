@@ -33,9 +33,10 @@ PUNCT = ".,:;!?'\"()[]<>-"
 CSS = """
 :root { --bg:#000000; --panel:#0a0a0a; --panel2:#121212; --line:#1f1f1f; --line2:#2b2b2b;
   --ink:#fafafa; --ink2:#c7c7c7; --muted:#8a8a8a;
-  --red:#f87171; --red-bg:rgba(248,113,113,.10); --red-line:rgba(248,113,113,.35);
-  --green:#4ade80; --green-bg:rgba(74,222,128,.10); --green-line:rgba(74,222,128,.32);
-  --amber:#fbbf24; --amber-bg:rgba(251,191,36,.10); --amber-line:rgba(251,191,36,.32);
+  /* monochrome black theme; muted red / green only where a verdict is shown */
+  --red:#f87171; --red-bg:rgba(248,113,113,.08); --red-line:rgba(248,113,113,.30);
+  --green:#4ade80; --green-bg:rgba(74,222,128,.07); --green-line:rgba(74,222,128,.26);
+  --amber:#d4d4d4; --amber-bg:rgba(255,255,255,.08); --amber-line:rgba(255,255,255,.38);
   --blue:#e5e5e5; --blue-bg:rgba(255,255,255,.08); }
 html, body, .gradio-container, .main, .wrap, .contain { background:var(--bg) !important; }
 .gradio-container { max-width:1240px !important; margin:0 auto !important; padding:0 24px 24px !important; color:var(--ink) !important;
@@ -51,7 +52,7 @@ footer { display:none !important; }
 .logo svg { width:15px; height:15px; }
 .tag { font-size:11px; font-weight:500; color:var(--muted); border:1px solid var(--line2); border-radius:999px; padding:2px 8px; }
 .live { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink2); margin-right:10px; }
-.live i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(74,222,128,.18); }
+.live i { width:7px; height:7px; border-radius:50%; background:var(--ink2); box-shadow:0 0 0 3px rgba(255,255,255,.10); }
 .links { display:flex; align-items:center; gap:8px; }
 .links a { color:var(--ink2); text-decoration:none; font-size:13px; border:1px solid var(--line2); border-radius:8px; padding:6px 12px; background:var(--panel); }
 .links a:hover { border-color:#444; color:var(--ink); }
@@ -205,9 +206,11 @@ def _highlight(attributions) -> str:
         if strength < 0.12:
             parts.append(w)
             continue
-        alpha = 0.18 + 0.5 * strength
-        rgb, fg = ("248,113,113", "#fecaca") if a > 0 else ("74,222,128", "#bbf7d0")
-        parts.append(f"<span style='background:rgba({rgb},{alpha:.2f});color:{fg}' title='{a:+.3f}'>{w}</span>")
+        alpha = 0.12 + 0.28 * strength
+        if a > 0:
+            parts.append(f"<span style='background:rgba(248,113,113,{alpha:.2f});color:#fecaca;font-weight:600' title='{a:+.3f}'>{w}</span>")
+        else:
+            parts.append(f"<span style='background:rgba(74,222,128,.06);color:#86efac;border-bottom:1px dashed rgba(74,222,128,.35)' title='{a:+.3f}'>{w}</span>")
     top = [(w, a) for w, a in sorted(attributions, key=lambda x: -abs(x[1]))[:3] if abs(a) / peak >= 0.12]
     drivers = "".join(f"<code>{html.escape(w.strip(PUNCT) or w)}</code>" for w, _ in top)
     return (f"<div class='sec'>Why this result<span>red → injection · green → safe</span></div>"
@@ -340,8 +343,9 @@ def confusion_html() -> str:
         return ""
 
     def cell(v, good):
-        tint = "rgba(74,222,128,.10)" if good else ("rgba(248,113,113,.10)" if v else "var(--panel2)")
-        return f"<div class='cell' style='background:{tint}'><b>{v}</b></div>"
+        tint = "rgba(250,250,250,.14)" if good else ("rgba(255,255,255,.03)" if v else "var(--panel2)")
+        colour = "var(--ink)" if good or not v else "var(--muted)"
+        return f"<div class='cell' style='background:{tint}'><b style='color:{colour}'>{v}</b></div>"
 
     return ("<div class='sh'><h3>Confusion matrix</h3><span>Test set</span></div>"
             "<div class='cm'><div></div><div class='h'>Predicted safe</div><div class='h'>Predicted injection</div>"
