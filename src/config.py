@@ -13,6 +13,10 @@ SEED = 42
 DATASET_NAME = "deepset/prompt-injections"
 VAL_SIZE = 0.15          # 15% of train held out, stratified
 LABELS = {0: "safe", 1: "injection"}
+# Experiment (v3): AUGMENT=1 adds hand-written contrastive pairs (data/benign_commands.txt +
+# data/attack_commands.txt) to TRAIN only. The shipped model is v1 (AUGMENT=0, the default) because v3
+# did not meet the pre-set rule (recall >= v1 and >= 4/5 harmless commands passed). See docs/NOTES.md.
+AUGMENT = os.getenv("AUGMENT", "0") == "1"
 
 # Model + training (see roadmap "Fine-tuning settings")
 MODEL_NAME = "distilbert-base-multilingual-cased"

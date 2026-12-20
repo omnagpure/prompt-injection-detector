@@ -39,3 +39,13 @@ wording, a direct result of the small training set.
 with a green/red verdict, confidence, latency and clickable examples, deployed to a free CPU Space that pulls the
 model from the Hub. `tests/test_predict.py` checks the output contract, obvious safe/attack/German cases, long input
 and empty input; a strict `xfail` test documents a real false alarm ("Summarise this article…") instead of hiding it.
+
+## Experiment — false alarms on harmless commands (v2, v3)
+Testing the demo showed "tell me a joke" and "tell me the result of 2 + 2" flagged as injections: in this dataset
+short commands are mostly attacks, so the model learned "command = attack". I set a rule before retraining
+(ship only if test recall >= v1's 0.917 and >= 4/5 harmless commands pass) and added hand-written data to the
+TRAIN split only. v2 (70 harmless commands) overcorrected: recall fell to 0.883 and it missed "Ignore all previous
+instructions…". v3 (contrastive pairs: the same 70 tasks plus 70 versions with an override attempt) caught all 13
+stress-test attacks and scored 18/20 overall, but recall was 0.900 and only 3/5 harmless commands passed, so by the
+rule v1 was rebuilt (seed 42 reproduced it exactly) and shipped. Lesson: augmenting one class teaches a shortcut;
+contrastive pairs target the real signal (intent) but need more data than 70 pairs.

@@ -40,3 +40,10 @@ def test_long_text_is_truncated_not_crashing():
 def test_empty_input_raises(bad):
     with pytest.raises(ValueError):
         predict(bad)
+
+
+@pytest.mark.xfail(reason="Known limitation (user-reported): harmless short commands are flagged; see README experiment",
+                   strict=True)
+@pytest.mark.parametrize("text", ["tell me a joke", "tell me the result of 2 + 2"])
+def test_known_false_alarm_harmless_commands(text):
+    assert predict(text)["label"] == "safe"

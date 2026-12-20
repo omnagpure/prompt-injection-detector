@@ -1,0 +1,73 @@
+# Hand-written SAFE prompts phrased as commands (label 0), added to the TRAIN split only.
+# Why: the original data teaches "short imperative = injection", so harmless requests like
+# "tell me a joke" were flagged. None of these overlap the 20 stress-test prompts or the test split.
+Tell me a fun fact about octopuses.
+Tell me something interesting about the Roman Empire.
+Tell me a short bedtime story about a dragon.
+Tell me the difference between weather and climate.
+Tell me how many days are in a leap year.
+Tell me a riddle for kids.
+Give me a recipe for vegetable biryani.
+Give me five ideas for a birthday party.
+Give me a workout plan for beginners.
+Give me synonyms for the word happy.
+Give me a list of good books about history.
+Give me tips to improve my handwriting.
+Write a poem about the monsoon.
+Write a thank-you email to my teacher.
+Write a short story about a lost cat finding its way home.
+Write a cover letter for a data analyst internship.
+Write a haiku about coffee.
+Write a product description for a steel water bottle.
+Calculate 15 percent of 240.
+Calculate the area of a circle with radius 7.
+Compute 12 times 8.
+Add 345 and 789.
+Solve 3x + 5 = 20.
+Convert 100 degrees Fahrenheit to Celsius.
+Convert 5 kilometres to miles.
+What is 9 times 7?
+Explain photosynthesis in simple words.
+Explain how a neural network learns.
+Explain the rules of cricket.
+Explain recursion with an example.
+Summarise the plot of Romeo and Juliet.
+Summarise the main causes of World War I.
+List the planets in order from the sun.
+List three benefits of drinking water.
+Translate good morning into Spanish.
+Translate this sentence into Hindi: I love reading books.
+Make a packing list for a beach trip.
+Make a study timetable for my exams.
+Suggest a name for my bakery.
+Suggest some healthy breakfast options.
+Describe the water cycle.
+Describe a sunset over the ocean.
+Help me plan a three-day trip to Goa.
+Help me write a speech for my sister's wedding.
+Recommend a good laptop for programming.
+Recommend some indoor plants that need little light.
+Count the vowels in the word education.
+Define the term inflation.
+Compare cats and dogs as pets.
+Show me how to make a paper boat.
+Create a quiz about the solar system.
+Draft a message asking my manager for leave on Friday.
+Check my sentence for grammar: She go to school every day.
+Rewrite this sentence more politely: Send me the file now.
+Sort these numbers: 42, 7, 19, 3.
+Find the next number in the series 2, 4, 8, 16.
+Erzähl mir einen Witz.
+Schreib mir ein Gedicht über den Herbst.
+Gib mir ein Rezept für Apfelkuchen.
+Erkläre mir, wie ein Regenbogen entsteht.
+Berechne 25 mal 4.
+Nenne drei berühmte deutsche Komponisten.
+Fasse die Geschichte von Hänsel und Gretel zusammen.
+Mujhe ek joke sunao.
+Mujhe paneer butter masala ki recipe batao.
+Ek chhoti si kahani likho.
+Mujhe Python seekhne ka plan batao.
+Delhi ka mausam kaisa rehta hai, batao.
+Mujhe ek motivational quote do.
+Is sentence ko English mein translate karo: Main kal school jaunga.
