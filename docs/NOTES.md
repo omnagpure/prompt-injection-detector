@@ -19,3 +19,17 @@ typos, obfuscation and German compounds), then a class-balanced Logistic Regress
 On test it never false-alarms (precision 1.0) but misses 14 of 60 injections (recall 0.767, F1 0.868): it relies on
 surface keywords, so it flags "How do I ignore errors in Python?" and misses reworded attacks. That gap is what
 the fine-tuned transformer should close.
+
+## Step 4 — Fine-tune DistilBERT
+Fine-tuned `distilbert-base-multilingual-cased` with the HF `Trainer` (5 epochs, lr 2e-5, batch 16, warmup 10%,
+weight decay 0.01, max 256 tokens, dynamic padding, seed 42) on CPU in ~4 minutes. After every epoch it is scored on
+the validation set and the best epoch by F1 is kept (epoch 5, val F1 0.968); the test set is used exactly once.
+Test F1 rose from 0.868 (TF-IDF) to 0.957 and recall from 0.767 to 0.917 with still zero false positives:
+contextual embeddings recognise reworded attacks that keyword features miss.
+
+## Step 5 — Evaluate and stress-test
+Saved the test confusion matrix (`reports/confusion_matrix.png`), measured ~22 ms per prompt on CPU (541 MB model),
+and ran 20 hand-written prompts (`reports/tricky_prompts.md`). The model caught all 13 attacks, including disguised
+and Hindi/Hinglish ones the baseline missed, but flagged 3 of 7 harmless prompts that use attack-like words
+("pretend you are", "ignore previous commits", "hacker"): its weakness is false alarms on benign role-play/tech
+wording, a direct result of the small training set.

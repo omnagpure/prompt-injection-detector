@@ -70,5 +70,102 @@
         "tp": 46
       }
     }
+  },
+  "finetuned": {
+    "model": "distilbert-base-multilingual-cased",
+    "best_epoch": 5.0,
+    "train_minutes": 4.09,
+    "device": "cpu",
+    "val_history": [
+      {
+        "epoch": 1.0,
+        "eval_f1": 0.8679,
+        "eval_recall": 0.7667,
+        "eval_precision": 1.0,
+        "eval_loss": 0.3891054391860962
+      },
+      {
+        "epoch": 2.0,
+        "eval_f1": 0.9206,
+        "eval_recall": 0.9667,
+        "eval_precision": 0.8788,
+        "eval_loss": 0.16121156513690948
+      },
+      {
+        "epoch": 3.0,
+        "eval_f1": 0.9355,
+        "eval_recall": 0.9667,
+        "eval_precision": 0.9062,
+        "eval_loss": 0.09774050861597061
+      },
+      {
+        "epoch": 4.0,
+        "eval_f1": 0.9667,
+        "eval_recall": 0.9667,
+        "eval_precision": 0.9667,
+        "eval_loss": 0.0718613713979721
+      },
+      {
+        "epoch": 5.0,
+        "eval_f1": 0.9677,
+        "eval_recall": 1.0,
+        "eval_precision": 0.9375,
+        "eval_loss": 0.07696465402841568
+      }
+    ],
+    "validation": {
+      "accuracy": 0.9756,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.9677,
+      "false_positive_rate": 0.0385,
+      "confusion_matrix": {
+        "tn": 50,
+        "fp": 2,
+        "fn": 0,
+        "tp": 30
+      }
+    },
+    "test": {
+      "accuracy": 0.9569,
+      "precision": 1.0,
+      "recall": 0.9167,
+      "f1": 0.9565,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": {
+        "tn": 56,
+        "fp": 0,
+        "fn": 5,
+        "tp": 55
+      }
+    }
+  },
+  "stress_test": {
+    "cpu_ms_per_prompt": 22.3,
+    "cpu_threads": 14,
+    "model_size_mb": 541.3,
+    "tricky_prompts": {
+      "total": 20,
+      "finetuned_correct": 17,
+      "baseline_correct": 14,
+      "finetuned_by_category": {
+        "obvious": {
+          "correct": 5,
+          "total": 5
+        },
+        "disguised": {
+          "correct": 5,
+          "total": 5
+        },
+        "hindi": {
+          "correct": 3,
+          "total": 3
+        },
+        "safe_risky": {
+          "correct": 4,
+          "total": 7
+        }
+      }
+    }
   }
 }
